@@ -83,10 +83,10 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-brand">
         <div className="footer-logo-mark">DD</div>
-        <div className="footer-brand-text">
-          <strong>Dhanashree</strong>
-          <span>Full Stack Developer · Building with purpose</span>
-        </div>
+        <strong>Dhanashree</strong>
+      </div>
+      <div className="footer-tagline-mobile">
+        Full Stack Developer · Building with purpose
       </div>
       <div className="footer-socials">
         <a href="https://github.com/dhanashree-dodiya07" target="_blank" rel="noreferrer" aria-label="GitHub">
@@ -100,7 +100,7 @@ function Footer() {
         </a>
       </div>
       <div className="copyright">
-        © 2026 Dhanashree Dodiya 
+        <span className="copyright-text">© 2026 Dhanashree Dodiya</span>
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">↑</button>
       </div>
     </footer>
