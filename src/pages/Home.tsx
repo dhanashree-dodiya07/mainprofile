@@ -148,7 +148,7 @@ export default function Home() {
         <SlideUp delay={0.3}>
           <div className="hero-actions">
             <button className="gradient-button" onClick={() => goToHomeSection('featured-projects')}>View My Work <ArrowUpRight size={14} /></button>
-            <a className="outline-button" href="/Dhanashree_Resume_(2).pdf" download="Dhanashree_Resume.pdf">Download Resume <ArrowUpRight size={14} /></a>
+            <a className="outline-button" href="/Dhanashree_Resume.pdf" download="Dhanashree_Resume.pdf">Download Resume <ArrowUpRight size={14} /></a>
           </div>
         </SlideUp>
         <span className="scroll-label"></span>
