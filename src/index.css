@@ -33,11 +33,14 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background: var(--background);
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-cream font-sans text-espresso antialiased;
     min-width: 320px;
+    overflow-x: hidden;
     overflow-x: clip;
   }
 

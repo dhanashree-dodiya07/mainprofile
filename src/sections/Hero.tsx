@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Layers, MapPin, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, Layers, MapPin, Sparkles } from 'lucide-react';
 import { person } from '../data/content';
 import ParticleField from '../components/ParticleField';
 import Reveal from '../components/Reveal';
@@ -66,10 +66,6 @@ export default function Hero() {
               <a href={person.resume} download="Dhanashree_Resume.pdf" className="btn-glass">
                 <Download size={16} aria-hidden="true" />
                 Download Résumé
-              </a>
-              <a href="#contact" className="btn-glass !text-rose-600">
-                <MessageCircle size={16} aria-hidden="true" />
-                Say Hello
               </a>
             </Reveal>
 

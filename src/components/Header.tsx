@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileDown, Menu, Send, X } from 'lucide-react';
+import { FileDown, Send } from 'lucide-react';
 import { person } from '../data/content';
 import Logo from './Logo';
 
@@ -97,13 +97,24 @@ export default function Header() {
 
         <button
           type="button"
-          className="glass-pill rounded-xl p-2 text-espresso hover:text-rose-600 md:hidden"
+          className="relative -mr-2 flex h-10 w-10 items-center justify-center text-espresso transition-colors hover:text-rose-600 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          <span aria-hidden="true" className="relative block h-3 w-6">
+            <span
+              className={`absolute left-0 h-0.5 rounded-full bg-current transition-all duration-300 ease-out ${
+                open ? 'top-1/2 w-6 -translate-y-1/2 rotate-45' : 'top-0 w-6'
+              }`}
+            />
+            <span
+              className={`absolute right-0 h-0.5 rounded-full bg-current transition-all duration-300 ease-out ${
+                open ? 'top-1/2 w-6 -translate-y-1/2 -rotate-45' : 'top-[10px] w-4'
+              }`}
+            />
+          </span>
         </button>
       </div>
 
