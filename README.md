@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dhanashree Dodiya — Portfolio
 
 Portfolio of Dhanashree Dodiya, Full Stack Developer. Live: https://builtbyd.vercel.app/
@@ -42,3 +43,6 @@ Add an entry to `projects` in `src/data/content.ts`; it appears in the Projects 
 - The particle canvas pauses when off-screen or when the tab is hidden.
 - Old `/projects` and `/contact` links redirect to the matching section of the single page.
 - The contact form posts to FormSubmit (`formsubmit.co`) at the owner's address, same as before.
+=======
+# mainprofile
+>>>>>>> ea3f70134415de97df1c6b1106fbf6e8cb3c9163
