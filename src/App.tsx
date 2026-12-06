@@ -1,110 +1,42 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
-
-// Direct imports to ensure proper loading
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
 import Home from './pages/Home';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 
-function App() {
-  return (
-    <Router>
-      <AppContent />
-    </Router>
-  );
-}
-
-function AppContent() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const isActive = (path: string) => {
-    if (path === '/') {
-      return location.pathname === '/';
-    }
-    return location.pathname.startsWith(path);
-  };
-
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-  };
-
-  const goToHomeSection = (sectionId: string) => {
-    if (location.pathname !== '/') {
-      window.location.href = `/#${sectionId}`;
-      return;
-    }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  // Check for hash on mount and scroll to section
+/** On load (or when following an old /#section link), jump to the requested section. */
+function HashScroll() {
+  const { hash, pathname } = useLocation();
   useEffect(() => {
-    if (location.hash) {
-      const sectionId = location.hash.replace('#', '');
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    }
-  }, [location.hash]);
-
-  return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="Dhanashree home" onClick={handleLinkClick}>
-          <span className="brand-mark">DD</span>
-          <span>Dhanashree</span>
-        </Link>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
-        <nav className={menuOpen ? 'site-nav open' : 'site-nav'}>
-          <Link className={isActive('/') ? 'active' : ''} to="/" onClick={handleLinkClick}>Home</Link>
-          <Link to="/#about" onClick={handleLinkClick}>About</Link>
-          <Link to="/#skills" onClick={handleLinkClick}>Skills</Link>
-          <Link className={isActive('/projects') ? 'active' : ''} to="/projects" onClick={handleLinkClick}>Projects</Link>
-          <Link className={isActive('/contact') ? 'active' : ''} to="/contact" onClick={handleLinkClick}>Contact</Link>
-        </nav>
-      </header>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-
-      <Footer />
-    </div>
-  );
+    if (!hash) return;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }), 60);
+    return () => clearTimeout(t);
+  }, [hash, pathname]);
+  return null;
 }
 
-function Footer() {
+export default function App() {
   return (
-    <footer className="site-footer">
-      <div className="footer-brand">
-        <div className="footer-logo-mark">DD</div>
-        <strong>Dhanashree</strong>
+    <BrowserRouter>
+      <HashScroll />
+      <a
+        href="#main"
+        className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-lg bg-espresso px-4 py-2 text-sm font-semibold text-white focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <div className="bg-grid-pattern relative min-h-screen">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {/* Old multi-page links now point to sections of the single page */}
+          <Route path="/projects" element={<Navigate to="/#projects" replace />} />
+          <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
       </div>
-      <div className="footer-tagline-mobile">
-        Full Stack Developer · Building with purpose
-      </div>
-      <div className="footer-socials">
-        <a href="https://github.com/dhanashree-dodiya07" target="_blank" rel="noreferrer" aria-label="GitHub">
-          <Github size={15} />
-        </a>
-        <a href="https://www.linkedin.com/in/dhanashree-dodiya" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          <Linkedin size={15} />
-        </a>
-        <a href="mailto:dhanashree.dodiya@gmail.com" aria-label="Email">
-          <Mail size={15} />
-        </a>
-      </div>
-      <div className="copyright">
-        <span className="copyright-text">© 2026 Dhanashree Dodiya</span>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">↑</button>
-      </div>
-    </footer>
+    </BrowserRouter>
   );
 }
-
-export default App;

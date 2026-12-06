@@ -1,97 +1,44 @@
-# Dhanashree Dodiya — Portfolio Website
+# Dhanashree Dodiya — Portfolio
 
-A responsive, three-page personal portfolio built with React, TypeScript, and Vite.
+Portfolio of Dhanashree Dodiya, Full Stack Developer. Live: https://builtbyd.vercel.app/
 
-## Pages
-
-- **Home** — Hero with typewriter role animation, About, Skills & Technologies, Featured Projects, and a contact CTA.
-- **Projects** — Filterable grid of all six projects (Full Stack / AI-ML) with Code and Live Demo links.
-- **Contact** — Contact form that opens the visitor's email client pre-filled with the owner's address, plus social links.
-
-## Tech Stack
-
-- React 18 + TypeScript
-- Vite 5
-- Tailwind CSS 3
-- lucide-react (icons)
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) version 18 or higher
-- npm (comes bundled with Node.js)
-
-## Installation
-
-1. **Clone or download the project**
-
-   ```bash
-   git clone <repository-url>
-   cd <project-folder>
-   ```
-
-   If you downloaded a ZIP, unzip it and open the folder in your terminal.
-
-2. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-3. **Add the profile photo (optional but recommended)**
-
-   Place your photo at `public/My_Profile_Photo.png`. The About section references this path. If the file is missing, that image area will be blank.
-
-4. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   The site runs locally at the URL printed in the terminal (usually `http://localhost:5173`).
-
-## Build for Production
+## Run it
 
 ```bash
-npm run build
+npm install      # once — installs Vite and everything else into node_modules
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
 ```
 
-This creates an optimized build in the `dist/` folder. Preview it with:
+Always start the site with `npm run dev`. Typing `vite` on its own only works if Vite is installed globally.
 
-```bash
-npm run preview
-```
+## Design system
 
-## Available Scripts
+| | |
+|---|---|
+| Concept | Single page, light only: frosted-glass cards, tilt-on-hover, quiet particle hero, filterable projects |
+| Colour | Cream `#faf6f1` · Espresso `#3b2a23` · Rose `#b5736b` / `#9a5750` · Coffee `#8b6b57` · Blush `#f0dad2` (see `tailwind.config.js`) |
+| Type | Archivo Variable for everything (self-hosted in `public/fonts/`) |
+| Styling | Tailwind CSS; shared pieces (`glass-card`, `glass-pill`, `btn-primary`, `eyebrow`, `tag`) live in `src/index.css` |
 
-| Script            | Description                                      |
-| ----------------- | ------------------------------------------------ |
-| `npm run dev`     | Start the local dev server with hot reload       |
-| `npm run build`   | Type-check and build for production into `dist/` |
-| `npm run preview` | Preview the production build locally             |
-| `npm run lint`    | Run ESLint                                       |
-| `npm run typecheck`| Run TypeScript type checking only               |
-
-## Project Structure
+## Where things live
 
 ```
-project/
-├── public/
-│   ├── Dhanashree_Resume_(2).pdf   # Resume downloaded by the "Download Resume" button
-│   └── My_Profile_Photo.png        # Profile photo shown in the About section
-├── src/
-│   ├── assets/images/              # Reference screenshots
-│   ├── App.tsx                     # All three pages and shared components
-│   ├── index.css                   # Global styles and layout
-│   ├── main.tsx                    # React entry point
-│   └── vite-env.d.ts
-├── index.html
-├── tailwind.config.js
-├── vite.config.ts
-└── package.json
+src/data/content.ts        ← every piece of copy: projects, skills, education, links (edit here)
+src/sections/              Hero, Stats, About, Education, Skills, Projects, Contact
+src/components/            Header (+ mobile menu), Footer, SectionHeader, Reveal, Tilt, ParticleField
+src/pages/                 Home (assembles the sections), NotFound
+src/assets/portrait/       optimised portrait (AVIF/WebP/JPG at 480/760/1080w)
+public/                    résumé PDF, Archivo font, favicon, og-image, robots.txt, sitemap.xml
 ```
 
-## Notes
+### Adding a project
+Add an entry to `projects` in `src/data/content.ts`; it appears in the Projects grid and its filter automatically.
 
-- Navigation between pages uses URL hash routing (`#home`, `#projects`, `#contact`), so no router library is required.
-- The contact form uses a `mailto:` link, so visitors need a configured email client for it to open.
-- The "Download Resume" button serves the PDF located in `public/`.
+## Accessibility & performance notes
+
+- `prefers-reduced-motion`: no reveals, tilt or ticker motion; the particle hero draws one still frame.
+- The particle canvas pauses when off-screen or when the tab is hidden.
+- Old `/projects` and `/contact` links redirect to the matching section of the single page.
+- The contact form posts to FormSubmit (`formsubmit.co`) at the owner's address, same as before.
