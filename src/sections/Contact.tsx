@@ -125,11 +125,7 @@ export default function Contact() {
                 <Mail size={16} aria-hidden="true" />
                 Email Me
               </a>
-              <a href={person.linkedin} target="_blank" rel="noreferrer" className="btn-glass">
-                <Linkedin size={16} aria-hidden="true" />
-                Connect on LinkedIn
-              </a>
-              <a href={person.resume} download="Dhanashree_Resume.pdf" className="btn-glass">
+              <a href={person.resume} download="DhanashreeD_Resume.pdf" className="btn-glass">
                 <FileDown size={16} aria-hidden="true" />
                 Résumé
               </a>

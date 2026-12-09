@@ -24,7 +24,7 @@ export const person = {
   githubLabel: 'github.com/dhanashree-dodiya07',
   linkedin: 'https://www.linkedin.com/in/dhanashree-dodiya',
   linkedinLabel: 'linkedin.com/in/dhanashree-dodiya',
-  resume: '/Dhanashree_Resume.pdf',
+  resume: '/DhanashreeD_Resume.pdf',
   availability: 'Available for opportunities',
   openTo: 'Open to full-time roles & freelance projects',
   tagline: 'AI/ML & Full Stack Developer · Building with purpose',

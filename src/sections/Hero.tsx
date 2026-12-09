@@ -63,7 +63,7 @@ export default function Hero() {
                 Explore Projects
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </a>
-              <a href={person.resume} download="Dhanashree_Resume.pdf" className="btn-glass">
+              <a href={person.resume} download="DhanashreeD_Resume.pdf" className="btn-glass">
                 <Download size={16} aria-hidden="true" />
                 Download Résumé
               </a>

@@ -80,7 +80,7 @@ export default function Header() {
         <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-3">
           <a
             href={person.resume}
-            download="Dhanashree_Resume.pdf"
+            download="DhanashreeD_Resume.pdf"
             className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-espresso shadow-sm transition-all hover:scale-105 hover:border-rose-500/50 hover:text-rose-600 active:scale-95 lg:px-4"
           >
             <FileDown size={15} aria-hidden="true" />
@@ -132,7 +132,7 @@ export default function Header() {
               </a>
             ))}
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-blush-200/70 pt-3">
-              <a href={person.resume} download="Dhanashree_Resume.pdf" className="btn-glass !px-3 !py-2.5 text-xs">
+              <a href={person.resume} download="DhanashreeD_Resume.pdf" className="btn-glass !px-3 !py-2.5 text-xs">
                 <FileDown size={15} aria-hidden="true" /> Résumé
               </a>
               <a href="#contact" onClick={() => setOpen(false)} className="btn-primary !px-3 !py-2.5 text-xs">

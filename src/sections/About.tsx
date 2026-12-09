@@ -1,5 +1,5 @@
-import { BookOpen, BrainCircuit, Database, GraduationCap, Languages, Layers, MonitorSmartphone } from 'lucide-react';
-import { about, education, highlights, person, strengths } from '../data/content';
+import { BookOpen, BrainCircuit, Database, Languages, Layers, MonitorSmartphone } from 'lucide-react';
+import { about, highlights, person, strengths } from '../data/content';
 import Reveal from '../components/Reveal';
 import Tilt from '../components/Tilt';
 import SectionHeader from '../components/SectionHeader';
@@ -7,8 +7,6 @@ import SectionHeader from '../components/SectionHeader';
 const ICONS = { fullstack: Layers, ai: BrainCircuit, backend: Database, responsive: MonitorSmartphone } as const;
 
 export default function About() {
-  const current = education.find((e) => e.current);
-
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -66,22 +64,6 @@ export default function About() {
               );
             })}
           </div>
-            {current && (
-              <Reveal delay={80}>
-                <div className="glass-card flex items-center justify-between gap-4 rounded-3xl border-l-4 !border-l-rose-500 p-6">
-                  <div>
-                    <p className="mb-1 text-xs font-bold text-rose-600">Currently</p>
-                    <h4 className="text-base font-bold text-espresso">Pursuing {current.title}</h4>
-                    <p className="text-xs text-ink-muted sm:text-sm">
-                      {current.org} · {current.period}
-                    </p>
-                  </div>
-                  <span className="glass-pill flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-rose-500">
-                    <GraduationCap size={22} aria-hidden="true" />
-                  </span>
-                </div>
-              </Reveal>
-            )}
             <Reveal delay={120}>
               <div className="glass-card flex items-center justify-between gap-4 rounded-3xl p-6">
                 <div>
