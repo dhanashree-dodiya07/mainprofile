@@ -1,4 +1,5 @@
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import BackToTop from './BackToTop';
 import { person } from '../data/content';
 import { NAV } from './Header';
 import Logo from './Logo';
@@ -53,13 +54,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-4 border-t border-blush-200/70 pt-6 text-sm text-ink-muted sm:flex-row sm:items-center">
+        <div className="mt-10 border-t border-blush-200/70 pt-6 text-sm text-ink-muted">
           <p>© {new Date().getFullYear()} {person.name}. All rights reserved.</p>
-          <a href="#top" className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-rose-600">
-            Back to top <ArrowUp size={14} aria-hidden="true" />
-          </a>
         </div>
       </div>
+      <BackToTop />
     </footer>
   );
 }
